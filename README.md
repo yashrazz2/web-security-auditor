@@ -19,7 +19,7 @@ Or copy `SKILL.md`, `references/`, `assets/`, and `scripts/` into your local `.c
 
 ## Run the Security Scanner
 
-    node scripts/check-security.mjs ./
+    node scripts/check-security.js ./
 
 ## Structure
 
@@ -37,7 +37,7 @@ Or copy `SKILL.md`, `references/`, `assets/`, and `scripts/` into your local `.c
     │   ├── database-rls-and-rules.md
     │   └── frontend-and-headers.md
     └── scripts/
-        └── check-security.mjs
+        └── check-security.js
 
 ## License
 
