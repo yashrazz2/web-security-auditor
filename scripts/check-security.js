@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { extname, join } from "node:path";
+const { existsSync, readdirSync, readFileSync, statSync } = require("node:fs");
+const { extname, join } = require("node:path");
 
 const TARGET_DIR = process.argv[2] || ".";
 const EXTENSIONS = new Set([
@@ -18,8 +18,8 @@ const IGNORE_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next"]);
 
 const RULES = [
   {
-    name: "Potential XSS via raw innerHTML assignment",
-    regex: /\.innerHTML\s*=|\.insertAdjacentHTML\s*\(/g,
+    name: "Potential XSS via raw innerHTML or dangerouslySetInnerHTML",
+    regex: /\.innerHTML\s*=|\.insertAdjacentHTML\s*\(|dangerouslySetInnerHTML/g,
     exts: new Set([".js", ".mjs", ".ts", ".tsx", ".jsx"]),
   },
   {
@@ -47,6 +47,11 @@ const RULES = [
     name: "Raw req.body passed directly into DB write (mass assignment risk)",
     regex: /\.(insert|update|create|findOneAndUpdate)\s*\(\s*req\.body\b/g,
     exts: new Set([".js", ".mjs", ".ts"]),
+  },
+  {
+    name: "Disabled TLS certificate verification (NODE_TLS_REJECT_UNAUTHORIZED=0)",
+    regex: /NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['"]?0['"]?/g,
+    exts: new Set([".js", ".mjs", ".ts", ".json"]),
   },
 ];
 
